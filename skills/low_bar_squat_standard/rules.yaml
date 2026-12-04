@@ -62,7 +62,7 @@ criteria:
       max_drift_foot_lengths_pass: 0.40
       max_offset_from_midfoot_foot_lengths_pass: 0.45
       min_barbell_observed_ratio: 0.40
-      min_foot_confidence: 0.40
+      min_foot_observed_ratio: 0.40
     feedback:
       meets_standard: "Barbell traveled in a tight, nearly vertical path centered near the midfoot balance point across descent and ascent (Ref pp. 6–11)."
       does_not_meet_standard: "Barbell drifted horizontally or shifted noticeably off the midfoot balance point during the rep. Keep weight balanced evenly over the middle of the whole foot, avoid shifting onto toes or heels, and maintain a tight back angle (Ref pp. 8–11, 32)."
@@ -144,7 +144,7 @@ criteria:
     evaluation_config:
       # Relative vertical rise of heel compared to baseline standing heel height, normalized by foot length.
       max_heel_lift_foot_lengths: 0.12
-      min_foot_confidence: 0.45
+      min_foot_observed_ratio: 0.45
     feedback:
       meets_standard: "Heel and forefoot remained planted flat on the floor throughout the repetition (Ref pp. 10, 22, 24)."
       does_not_meet_standard: "Heel appeared to lift off the floor (weight shifted forward toward toes). Keep weight centered over the midfoot and drive hips straight up rather than forward (Ref pp. 10, 22)."

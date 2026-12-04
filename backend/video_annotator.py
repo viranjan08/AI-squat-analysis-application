@@ -17,7 +17,7 @@ def ensure_browser_playable_mp4(input_path: Path, output_path: Path) -> Path:
     fourcc = "".join([chr((fourcc_int >> (8 * i)) & 0xFF) for i in range(4)]).lower()
     cap.release()
 
-    if input_path.suffix.lower() == ".mp4" and fourcc in ("avc1", "h264", "x264"):
+    if input_path.suffix.lower() == ".mp4" and fourcc in ("avc1", "avc3", "h264", "x264"):
         return input_path
 
     ff = imageio_ffmpeg.get_ffmpeg_exe()

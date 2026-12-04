@@ -43,23 +43,24 @@ JOBS_LOCK = threading.Lock()
 
 
 def _save_job(job: AnalysisResult) -> None:
-    with JOBS_LOCK:
-        JOBS[job.job_id] = job
+    snapshot = job.model_copy(deep=True)
     job_file = JOBS_DIR / job.job_id / "result.json"
     job_file.parent.mkdir(parents=True, exist_ok=True)
-    job_file.write_text(job.model_dump_json(), encoding="utf-8")
+    with JOBS_LOCK:
+        JOBS[job.job_id] = snapshot
+        job_file.write_text(snapshot.model_dump_json(), encoding="utf-8")
 
 
 def _load_job(job_id: str) -> AnalysisResult:
     with JOBS_LOCK:
         if job_id in JOBS:
-            return JOBS[job_id]
+            return JOBS[job_id].model_copy(deep=True)
     job_file = JOBS_DIR / job_id / "result.json"
     if job_file.exists():
         job = AnalysisResult.model_validate_json(job_file.read_text(encoding="utf-8"))
         with JOBS_LOCK:
             JOBS[job_id] = job
-        return job
+        return job.model_copy(deep=True)
     raise HTTPException(status_code=404, detail=f"Job '{job_id}' not found.")
 
 

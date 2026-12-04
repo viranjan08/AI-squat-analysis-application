@@ -66,7 +66,10 @@ def _evaluate_squat_depth(
 
     angle = m.bottom_thigh_below_parallel_deg
     basis = "observed" if (hip.status == "observed" and knee.status == "observed") else "estimated"
-    obs_str = f"Thigh {angle:+.1f}° below parallel (hip vs knee center)"
+    if angle >= 0:
+        obs_str = f"Thigh {angle:.1f}° below parallel ({angle:+.1f}°, hip vs knee center)"
+    else:
+        obs_str = f"Thigh {abs(angle):.1f}° above parallel ({angle:+.1f}°, hip vs knee center)"
 
     proxy_note = (
         "Engineering proxy note: pose tracking measures anatomical hip & knee joint centers rather than "
@@ -145,7 +148,7 @@ def _evaluate_bar_path(
     max_drift_fl = float(cfg.get("max_drift_foot_lengths_pass", 0.40))
     max_offset_fl = float(cfg.get("max_offset_from_midfoot_foot_lengths_pass", 0.45))
     min_bar_ratio = float(cfg.get("min_barbell_observed_ratio", 0.40))
-    min_foot_ratio = float(cfg.get("min_foot_confidence", 0.40))
+    min_foot_ratio = float(cfg.get("min_foot_observed_ratio", cfg.get("min_foot_confidence", 0.40)))
 
     m = rep.measurements
     if (
@@ -454,10 +457,10 @@ def _evaluate_foot_stability(
     cfg = criterion.get("evaluation_config", {})
     fb = criterion.get("feedback", {})
     max_lift = float(cfg.get("max_heel_lift_foot_lengths", 0.12))
-    min_foot_conf = float(cfg.get("min_foot_confidence", 0.45))
+    min_foot_ratio = float(cfg.get("min_foot_observed_ratio", cfg.get("min_foot_confidence", 0.45)))
 
     m = rep.measurements
-    if m.foot_observed_ratio < min_foot_conf or m.max_heel_lift_fl is None:
+    if m.foot_observed_ratio < min_foot_ratio or m.max_heel_lift_fl is None:
         return CriterionFinding(
             rep_index=rep.rep_index,
             criterion_id=criterion["id"],

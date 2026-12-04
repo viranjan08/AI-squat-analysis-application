@@ -9,6 +9,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
 from backend.assessment_agent import assess_squat_session
 from backend.models import FrameAngles, FrameTelemetry, Point2D, RepMeasurements, RepSegment
+from backend.rep_detector import detect_repetitions
 from backend.skill_loader import load_skill_rules
 
 
@@ -125,8 +126,19 @@ def test_dynamic_skill_reload() -> None:
     tmp_path.unlink(missing_ok=True)
 
 
+def test_non_squat_motion_detects_zero_reps() -> None:
+    # Subtle walking/standing sway (< 0.03 hip vertical shift) must not produce squat reps
+    tel = [_make_frame(i, i / 15.0, hip_y=0.60 + 0.015 * ((i % 6) / 6.0)) for i in range(45)]
+    reps = detect_repetitions(tel, sampled_fps=15.0, video_width=1080)
+    assert reps == [], f"Expected 0 reps on non-squat sway, got {len(reps)}"
+    _, qual, findings, _ = assess_squat_session(tel, reps)
+    assert not qual.suitable_for_assessment
+    assert all(f.result == "cannot_assess" for f in findings)
+
+
 if __name__ == "__main__":
     test_borderline_depth_returns_cannot_assess()
     test_frontal_view_rejected_honestly()
     test_dynamic_skill_reload()
+    test_non_squat_motion_detects_zero_reps()
     print("ALL UNIT TESTS PASSED!")

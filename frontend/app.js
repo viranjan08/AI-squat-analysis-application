@@ -649,10 +649,13 @@ function drawCurrentOverlay() {
     const warnHtml = (tel.tracking_warnings && tel.tracking_warnings.length > 0)
       ? `<div style="color:#fcd34d;margin-top:3px">&#9888; ${escapeHtml(tel.tracking_warnings[0])}</div>`
       : "";
+    const depthLabel = (a.thigh_below_parallel_deg !== null && a.thigh_below_parallel_deg !== undefined)
+      ? `${Math.abs(a.thigh_below_parallel_deg).toFixed(1)}&deg; ${a.thigh_below_parallel_deg >= 0 ? "below" : "above"} parallel`
+      : "--";
     hudPill.innerHTML = `
       <div class="mono" style="font-weight:700;color:var(--accent)">${repLabel} · #${tel.frame_index} (${tel.timestamp_sec.toFixed(2)}s)</div>
       <div>Back Angle: <span class="mono">${a.back_angle_deg ?? "--"}&deg;</span></div>
-      <div>Thigh vs Parallel: <span class="mono">${a.thigh_below_parallel_deg !== null && a.thigh_below_parallel_deg !== undefined ? (a.thigh_below_parallel_deg >= 0 ? "+" : "") + a.thigh_below_parallel_deg + "&deg;" : "--"}</span></div>
+      <div>Depth: <span class="mono">${depthLabel}</span></div>
       <div>Knee: <span class="mono">${a.knee_angle_deg ?? "--"}&deg;</span> · Hip: <span class="mono">${a.hip_angle_deg ?? "--"}&deg;</span></div>
       <div>Bar vs Midfoot: <span class="mono">${barOff}</span></div>
       ${warnHtml}

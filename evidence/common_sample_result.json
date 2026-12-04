@@ -1,5 +1,5 @@
 {
-  "job_id": "2fa0636e59f3",
+  "job_id": "ab90be0ed7a6",
   "status": "completed",
   "progress_pct": 100,
   "stage_message": "Analysis complete.",
@@ -111,7 +111,7 @@
       "result": "does_not_meet_standard",
       "timestamp_sec": 2.0,
       "frame_index": 60,
-      "observed_measurement": "Thigh -9.2\u00b0 below parallel (hip vs knee center)",
+      "observed_measurement": "Thigh 9.2\u00b0 above parallel (-9.2\u00b0, hip vs knee center)",
       "measurement_basis": "observed",
       "explanation": "Hip remained above parallel with the knee (-9.2\u00b0, below the -3.0\u00b0 threshold) at the lowest point.",
       "uncertainty_note": "Engineering proxy note: pose tracking measures anatomical hip & knee joint centers rather than surface shorts crease (B) and top of patella (A) from Ref p. 2 Fig. 2-1.",
@@ -255,7 +255,7 @@
       "result": "does_not_meet_standard",
       "timestamp_sec": 6.0,
       "frame_index": 180,
-      "observed_measurement": "Thigh -10.7\u00b0 below parallel (hip vs knee center)",
+      "observed_measurement": "Thigh 10.7\u00b0 above parallel (-10.7\u00b0, hip vs knee center)",
       "measurement_basis": "observed",
       "explanation": "Hip remained above parallel with the knee (-10.7\u00b0, below the -3.0\u00b0 threshold) at the lowest point.",
       "uncertainty_note": "Engineering proxy note: pose tracking measures anatomical hip & knee joint centers rather than surface shorts crease (B) and top of patella (A) from Ref p. 2 Fig. 2-1.",
@@ -507,6 +507,6 @@
     ],
     "llm_coaching_note": null
   },
-  "source_video_url": "/api/jobs/2fa0636e59f3/video",
-  "annotated_video_url": "/api/jobs/2fa0636e59f3/annotated-video"
+  "source_video_url": "/api/jobs/ab90be0ed7a6/video",
+  "annotated_video_url": "/api/jobs/ab90be0ed7a6/annotated-video"
 }
