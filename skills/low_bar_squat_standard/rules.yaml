@@ -1,0 +1,273 @@
+# Machine-readable rules loaded dynamically by the embedded Squat Assessment Agent.
+# Editing this file updates assessment behavior immediately without modifying application code.
+skill_id: low-bar-squat-standard
+skill_version: "1.0.0"
+source_document: "AI_Engineer_Hiring_Assignment.pdf (Document_for_skill.pdf)"
+citation_convention: "Reference pages 1-35 (Combined PDF pages 4-38)"
+
+# Note on measurement_tolerance fields:
+# The reference document defines criteria geometrically/qualitatively (e.g., "hip below top of patella",
+# "about 45 degrees", "directly over the midfoot"). Because 2D pose landmarks estimate joint centers
+# rather than surface anatomy (e.g. shorts crease / top of patella), small measurement tolerances
+# are explicitly marked as engineering approximations and surfaced in uncertainty notes—never presented
+# as hard numeric rules from the book.
+
+criteria:
+  - id: squat_depth
+    name: "Full Squat Depth (Hip Below Top of Patella)"
+    category: side_view_assessable
+    observability: assessable
+    priority: 1
+    source_citations:
+      - "Ref p. 2 (Combined p. 5), Figure 2-1: 'The top of the patella (A) and the hip joint, as identified by the apex in the crease of the shorts (B). The B side of the plane formed by these two points must drop below parallel with the ground.'"
+      - "Ref p. 15 (Combined p. 18), Squat Depth – Safety and Importance: 'Correctly is deep, with hips dropping below level with the top of the patellas.'"
+      - "Ref p. 17 (Combined p. 20), Figure 2-10: Distinguishes half-squat (undersurface of thigh parallel) from true parallel squat."
+      - "Ref p. 35 (Combined p. 38), The Important Things You're Going to Do Wrong: Depth."
+    document_standard: >
+      At the bottom of the squat, the hip joint (crease of the shorts) must drop below horizontal
+      level with the top of the patella. Stopping above or at half-squat (undersurface of thigh parallel)
+      fails to fully load the posterior chain and shifts anterior shear to the knee.
+    required_landmarks: ["hip", "knee"]
+    evaluation_config:
+      # Thigh angle relative to horizontal: positive means hip is below knee in image coordinates (y_hip > y_knee).
+      # Zero = hip center level with knee center.
+      # Near-parallel band [-3.0, +2.0] degrees accounts for hip-center vs hip-crease and knee-center vs top-of-patella proxy offset.
+      pass_min_thigh_below_horizontal_deg: 2.0
+      borderline_band_deg: [-3.0, 2.0]
+      min_landmark_confidence: 0.45
+    feedback:
+      meets_standard: "Hip clearly dropped below parallel with the knee at the bottom of the rep, achieving full range of motion to recruit the posterior chain (Ref pp. 2, 15)."
+      borderline: "Thigh angle is within the landmark-proxy uncertainty band around parallel (pose tracks joint centers rather than shorts crease and top of patella). Verify visually at the bottom frame; if slightly high, ensure knees are shoved out and stance is shoulder-width with toes out ~30° (Ref pp. 2, 33)."
+      does_not_meet_standard: "Rep stopped above parallel (partial/high squat). Commit to full depth so the hip crease drops below the top of the patella; check that toes are pointed out ~30° and knees are actively shoved out to make room for the hips (Ref pp. 2, 15, 33, 35)."
+      cannot_assess: "Cannot reliably assess depth because the hip or knee landmark is occluded, out of frame, or tracked with insufficient confidence at the bottom position."
+
+  - id: bar_path_midfoot
+    name: "Vertical Bar Path Over Midfoot"
+    category: side_view_assessable
+    observability: assessable
+    priority: 2
+    source_citations:
+      - "Ref pp. 6–11 (Combined pp. 9–14), Loaded Human Movement & Figures 2-3 to 2-7: 'a straight vertical line is also the most efficient bar path' and 'keeping the bar directly over the midfoot through the complete ROM constitutes the most efficient way the work should be done.'"
+      - "Ref p. 8 (Combined p. 11): At light weights, bar may sit slightly forward of midfoot; as weight increases, balance calibrates strictly over midfoot."
+      - "Ref p. 32 (Combined p. 35), Figure 2-22: 'Flopping forward allows the bar to drop forward of the midfoot.'"
+    document_standard: >
+      Because gravity acts straight down, the barbell should travel in a nearly vertical line
+      directly over the middle of the foot (midpoint between heel and toe of the shoe sole)
+      throughout descent and ascent.
+    required_landmarks: ["barbell", "heel", "foot_index"]
+    evaluation_config:
+      # Normalized by foot length (heel-to-toe distance in pixels) so rule is scale-invariant across videos.
+      # <= 0.35 foot-lengths max horizontal drift or offset from midfoot is treated as vertical/over midfoot.
+      # > 0.60 foot-lengths indicates clear bar drift or off-midfoot travel.
+      max_drift_foot_lengths_pass: 0.40
+      max_offset_from_midfoot_foot_lengths_pass: 0.45
+      min_barbell_observed_ratio: 0.40
+      min_foot_confidence: 0.40
+    feedback:
+      meets_standard: "Barbell traveled in a tight, nearly vertical path centered near the midfoot balance point across descent and ascent (Ref pp. 6–11)."
+      does_not_meet_standard: "Barbell drifted horizontally or shifted noticeably off the midfoot balance point during the rep. Keep weight balanced evenly over the middle of the whole foot, avoid shifting onto toes or heels, and maintain a tight back angle (Ref pp. 8–11, 32)."
+      cannot_assess: "Cannot assess bar-over-midfoot balance because the barbell or foot landmarks (heel/toe) were occluded, cropped out of frame, or had too few direct observations."
+
+  - id: back_angle
+    name: "Torso / Back Angle (~45° Inclined, Not Vertical, No Collapse)"
+    category: side_view_assessable
+    observability: assessable
+    priority: 3
+    source_citations:
+      - "Ref p. 9 (Combined p. 12), Figure 2-5: 'The back angle is formed by the plane of the torso and the floor.'"
+      - "Ref p. 22 (Combined p. 25), Figure 2-13: 'Notice that your back is inclined at about a 45-degree angle, not at all vertical.'"
+      - "Ref p. 32–33 (Combined pp. 35–36), Figure 2-22: 'Balance problems usually indicate a back angle that is too vertical... Flopping forward allows the bar to drop forward of the midfoot.'"
+      - "Ref p. 35 (Combined p. 38), Back angle: 'Your back will (usually) be too vertical... or your back will be too horizontal, due to your failure to keep your chest up.'"
+    document_standard: >
+      At the bottom of a low-bar squat, the plane of the torso should be inclined at approximately
+      45 degrees to the horizontal floor (not vertical like a front squat, and not collapsed
+      near-horizontal from failing to keep the chest/thoracic extension rigid).
+    required_landmarks: ["shoulder", "hip"]
+    evaluation_config:
+      # Document says "about 45 degrees, not at all vertical" and warns against both too vertical and flopping forward.
+      # Engineering tolerance around "about 45°": [28°, 62°] at bottom; > 65° flagged as too vertical; < 25° flagged as overly horizontal / collapsed.
+      ideal_bottom_angle_deg: 45.0
+      acceptable_bottom_range_deg: [28.0, 62.0]
+      too_vertical_deg: 65.0
+      too_horizontal_deg: 25.0
+      min_landmark_confidence: 0.45
+    feedback:
+      meets_standard: "Bottom torso angle was appropriately inclined (~45° range, neither overly vertical nor collapsed horizontally), allowing posterior chain engagement while keeping the system balanced (Ref pp. 13, 22, 32)."
+      does_not_meet_standard_vertical: "Back angle at the bottom was too vertical for a low-bar squat, which shifts work away from the hamstrings and onto the knees/quads. Sit the hips back, lean the torso forward to ~45°, and confirm the bar sits below the spine of the scapula rather than high on the traps (Ref pp. 13–14, 22, 32–33, 35)."
+      does_not_meet_standard_horizontal: "Back angle dropped overly horizontal (chest collapsed / flopping forward), pushing the bar forward of the midfoot. Lift the chest up, tighten the upper back/elbows, and drive the hips straight up without letting the torso pitch further forward (Ref pp. 29, 32, 35)."
+      cannot_assess: "Cannot assess back angle because shoulder or hip landmarks were occluded or low-confidence at the bottom position."
+
+  - id: hip_drive_ascent
+    name: "Hip Drive & Turnaround Out of the Bottom"
+    category: side_view_assessable
+    observability: assessable
+    priority: 4
+    source_citations:
+      - "Ref p. 1 (Combined p. 4): 'hip drive, which is best thought of as a shoving-up of the sacral area of the lower back.'"
+      - "Ref pp. 2–3, 16, 32 (Combined pp. 5–6, 19, 35): Stretch reflex / slight rebound out of bottom ('don't stop at the bottom')."
+      - "Ref pp. 22–23 (Combined pp. 25–26), Figure 2-14: 'drive your butt straight up in the air. Up, not forward.'"
+      - "Ref p. 35 (Combined p. 38), Hip drive: 'You will lift your chest instead of driving your hips up. This will kill your power out of the bottom by making your back angle too vertical.'"
+    document_standard: >
+      Rebound smoothly out of the bottom without pausing (using the stretch reflex), initiating
+      ascent by driving the hips straight up rather than lifting the chest prematurely (which
+      makes the back vertical) or letting the hips shoot up while the chest collapses forward.
+    required_landmarks: ["hip", "shoulder"]
+    evaluation_config:
+      # Bottom dwell duration: a long pause (>1.0s at <2% ROM change) forfeits stretch reflex unless doing intentional pause squats.
+      max_bottom_dwell_sec: 1.0
+      # Early ascent torso pitch change (first 25% of ascent):
+      # Large positive jump (>12° more vertical immediately) = lifting chest first;
+      # Large negative drop (<-10° more horizontal / strip-out) = hips shooting up while chest drops.
+      max_chest_lead_deg: 12.0
+      max_hip_strip_deg: -10.0
+      min_landmark_confidence: 0.45
+    feedback:
+      meets_standard: "Turnaround at the bottom was continuous (preserving the stretch reflex) and hips/torso rose in coordinated hip drive without premature chest lift or torso collapse (Ref pp. 1–3, 22–23, 32)."
+      does_not_meet_standard_pause: "Noticeable pause/stall at the bottom position, dissipating the stretch-shortening reflex. Unless intentionally training pause squats, rebound immediately out of the bottom (Ref pp. 2–3, 16, 32)."
+      does_not_meet_standard_chest_lead: "Chest lifted prematurely out of the bottom, making the back angle more vertical and short-circuiting posterior chain hip drive. Think about driving the sacral area/butt straight up out of the bottom while keeping the chest angle fixed initially (Ref pp. 1, 22–23, 35)."
+      does_not_meet_standard_strip: "Hips rose faster than the shoulders out of the bottom, pitching the torso forward ('good-morning' strip-out). Keep the chest up tight in thoracic extension while driving the hips straight up (Ref pp. 29, 32, 35)."
+      cannot_assess: "Cannot assess hip drive dynamics because hip or shoulder tracking was lost or uncertain during the bottom turnaround and early ascent."
+
+  - id: foot_stability
+    name: "Feet Flat on Floor (Heels Down)"
+    category: side_view_assessable
+    observability: assessable
+    priority: 5
+    source_citations:
+      - "Ref p. 10 (Combined p. 13), Figure 2-6: Midfoot balance against the floor."
+      - "Ref p. 22 (Combined p. 25), Figure 2-13: 'Your feet are flat on the floor... heels down.'"
+      - "Ref p. 24 (Combined p. 27): 'with knees out, toes out, and heels down.'"
+    document_standard: >
+      Both feet must remain flat on the floor throughout the repetition, with heels down and
+      weight balanced over the midfoot rather than shifting onto the toes or heels.
+    required_landmarks: ["heel", "foot_index", "ankle"]
+    evaluation_config:
+      # Relative vertical rise of heel compared to baseline standing heel height, normalized by foot length.
+      max_heel_lift_foot_lengths: 0.12
+      min_foot_confidence: 0.45
+    feedback:
+      meets_standard: "Heel and forefoot remained planted flat on the floor throughout the repetition (Ref pp. 10, 22, 24)."
+      does_not_meet_standard: "Heel appeared to lift off the floor (weight shifted forward toward toes). Keep weight centered over the midfoot and drive hips straight up rather than forward (Ref pp. 10, 22)."
+      cannot_assess: "Cannot assess foot stability because the shoes/heels/toes were cropped out of frame, occluded by rack plates, or low-confidence."
+
+  - id: eye_gaze_neck
+    name: "Eye Gaze Down (4-5 ft Ahead) & Neutral Cervical Spine"
+    category: side_view_partial
+    observability: partially_assessable
+    priority: 6
+    source_citations:
+      - "Ref p. 22 (Combined p. 25): 'And your eyes are looking down at the floor a few feet in front of you.'"
+      - "Ref pp. 23–26 (Combined pp. 26–29), Figures 2-15 & 2-16: 'fix your eyes on a position on the floor 4 or 5 feet in front of you... looking up at the ceiling... places the cervical spine in extreme overextension' and slacks the hamstrings."
+      - "Ref p. 35 (Combined p. 38), Eye gaze: 'You will fail to look down. This will kill your hip drive.'"
+    document_standard: >
+      Keep the chin down slightly and gaze fixed on a spot on the floor 4–5 feet in front of the
+      lifter (neutral cervical spine), rather than looking up at the ceiling or straight ahead/up in a mirror.
+    required_landmarks: ["ear", "nose", "shoulder"]
+    evaluation_config:
+      # Head pitch relative to torso or horizontal: if nose is substantially higher than ear (upward extension)
+      # while torso is inclined ~45°, head is cranked upward.
+      upward_head_pitch_deg: 18.0
+      min_head_confidence: 0.50
+    feedback:
+      meets_standard: "Head/neck posture remained neutral/chin-down consistent with looking at the floor ahead rather than craning upward (Ref pp. 22–26)."
+      does_not_meet_standard: "Head appeared tilted upward (cervical extension / looking up rather than down 4–5 ft ahead). Tuck chin slightly and fix gaze on the floor 4–5 ft in front of you to protect the neck and preserve hip drive (Ref pp. 23–26, 35)."
+      cannot_assess: "Cannot reliably assess eye gaze or cervical angle from this video because facial/head landmarks were occluded (e.g., by barbell plates) or exact gaze direction cannot be determined."
+
+  - id: bar_placement_low_bar
+    name: "Low-Bar Placement (Below Spine of Scapula)"
+    category: side_view_partial
+    observability: partially_assessable
+    priority: 7
+    source_citations:
+      - "Ref p. 13 (Combined p. 16): 'right below the spine of the scapula – that bump on your shoulder blade.'"
+      - "Ref p. 14 (Combined p. 17): High-bar placement on traps forces a more vertical back angle."
+      - "Ref pp. 29–30 (Combined pp. 32–33), Figure 2-19: Bar rests on 'shelf' under traps and on top of posterior deltoids."
+      - "Ref p. 35 (Combined p. 38), Bar placement: 'You will place the bar too high on your back.'"
+    document_standard: >
+      The barbell should sit in the low-bar position immediately below the spine of the scapula
+      (resting on the rear deltoid shelf), not on top of the upper trapezius.
+    required_landmarks: ["barbell", "shoulder", "ear"]
+    evaluation_config:
+      # Because plates often obscure the shoulder on side-view, default to cannot_assess unless shoulder & bar center on back are clearly separated.
+      requires_unoccluded_shoulder: true
+      min_confidence: 0.65
+    feedback:
+      meets_standard: "Bar position appears consistent with low-bar placement near/below the rear deltoid shelf rather than high atop the neck/traps (Ref pp. 13, 29–30)."
+      does_not_meet_standard: "Bar appears positioned high on the upper traps/neck, which forces a more vertical back angle. Try seating the bar just below the spine of the scapula on the posterior deltoid shelf (Ref pp. 13–14, 29–30, 35)."
+      cannot_assess: "Cannot reliably verify exact scapular spine bar placement from a side-view video because weight plates and arms obscure the upper back and bony landmarks cannot be palpated visually (Ref pp. 29–30)."
+
+  - id: unrack_walkout_rerack
+    name: "Rack Height, Symmetrical Unrack & Step-Back Walkout"
+    category: side_view_partial
+    observability: conditionally_assessable
+    priority: 8
+    source_citations:
+      - "Ref pp. 26–27 (Combined pp. 29–30): Set rack height at mid-sternum (better slightly low than high)."
+      - "Ref pp. 30–31 (Combined pp. 33–34), Figure 2-21: Always step BACK out of the rack in ~1 step; unrack with both feet under the bar, never a lunge."
+      - "Ref p. 33 (Combined p. 36): Re-rack by walking forward until bar touches rack uprights."
+    document_standard: >
+      Set rack hooks at mid-sternum, unrack symmetrically with both feet under the bar, take a single
+      controlled step backward out of the rack, and walk forward into the uprights to re-rack.
+    required_landmarks: ["ankle", "hip", "barbell"]
+    evaluation_config:
+      requires_rack_phase_in_video: true
+    feedback:
+      cannot_assess: "Unrack, rack height, and walkout were not clearly captured with rack hardware visible in this recording (many clips begin after walkout)."
+
+  - id: stance_width_and_toes
+    name: "Stance Width (Shoulder-Width) & Toe-Out (~30°)"
+    category: not_side_view_assessable
+    observability: cannot_assess_from_side_view
+    priority: 9
+    source_citations:
+      - "Ref p. 14 (Combined p. 17): 'moderate stance with shoulder-width heels, toes pointing out at about 30 degrees.'"
+      - "Ref pp. 19–20 (Combined pp. 22–23), Figure 2-12: Map of foot placement and heel placement by shoulder width."
+      - "Ref p. 35 (Combined p. 38), Stance."
+    document_standard: >
+      Heels approximately shoulder-width apart with toes pointed outward at about 30 degrees.
+    required_landmarks: []
+    feedback:
+      cannot_assess: "Cannot assess stance width or 30° toe-out angle from a 2D side-view camera because mediolateral heel spacing and foot splay lie perpendicular to the camera plane. Record a front or 45° front-oblique angle to verify (Ref pp. 19–20)."
+
+  - id: knee_tracking_out
+    name: "Knees Shoved Out Parallel to Feet"
+    category: not_side_view_assessable
+    observability: cannot_assess_from_side_view
+    priority: 10
+    source_citations:
+      - "Ref p. 14 (Combined p. 17): 'knees shoved out so that the thighs stay parallel to the feet.'"
+      - "Ref pp. 21–22 (Combined pp. 24–25), Figure 2-13: Push knees out parallel to feet."
+      - "Ref p. 33, 35 (Combined pp. 36, 38), Knee position: 'Most people who have problems with the squat... do not shove their knees out enough.'"
+    document_standard: >
+      Knees must be actively shoved outward so the thighs track in a parallel line with the ~30°
+      angled feet, stretching the adductors and creating room for the hips to reach depth.
+    required_landmarks: []
+    feedback:
+      cannot_assess: "Cannot assess lateral knee tracking (knees-out vs valgus collapse) from a pure 2D side-view recording; requires a front or 45° front-oblique view (Ref pp. 14, 22, 33)."
+
+  - id: grip_and_wrists
+    name: "Even Grip, Thumbs-on-Top & Straight Wrists"
+    category: not_side_view_assessable
+    observability: cannot_assess_from_side_view
+    priority: 11
+    source_citations:
+      - "Ref pp. 27–29 (Combined pp. 30–32), Figures 2-17 & 2-18: Even grip between knurl markings, thumbs on top of bar, wrists straight in line with forearms, elbows lifted."
+    document_standard: >
+      Take an even grip, place thumbs on top of the bar (thumbless/suicide grip over bar) with
+      wrists straight in line with forearms and elbows lifted to trap the bar against the back.
+    required_landmarks: []
+    feedback:
+      cannot_assess: "Cannot assess grip symmetry, thumb placement, or wrist alignment from a side-view camera (hands/wrists are occluded by plates and lateral perspective). Record a rear 45° angle to inspect upper-back/wrist setup (Ref pp. 27–29)."
+
+  - id: breath_bracing
+    name: "Valsalva Breath Hold & Trunk Bracing"
+    category: not_side_view_assessable
+    observability: cannot_assess_from_side_view
+    priority: 12
+    source_citations:
+      - "Ref p. 32 (Combined p. 35): 'Now, take a big breath and hold it... and squat.'"
+    document_standard: >
+      Take a big breath and hold it before initiating descent to stabilize the rigid torso.
+    required_landmarks: []
+    feedback:
+      cannot_assess: "Cannot verify breathing or intra-abdominal Valsalva bracing from side-view video alone (Ref p. 32)."

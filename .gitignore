@@ -1,0 +1,22 @@
+# Python / virtual environment
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Environment / secrets
+.env
+.env.*
+
+# Runtime job artifacts & scratch files
+jobs_data/
+scratch_frames/
+
+# Exclude ad-hoc root test video downloads while keeping curated samples/
+/*.mp4
+/*.mov
+/*.webm
+/*.mkv
+/*.avi
+!samples/*.mp4

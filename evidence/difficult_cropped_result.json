@@ -1,0 +1,438 @@
+{
+  "job_id": "40faea0c80e6",
+  "status": "completed",
+  "progress_pct": 100,
+  "stage_message": "Analysis complete.",
+  "error_message": null,
+  "video_info": {
+    "filename": "source.mp4",
+    "width": 720,
+    "height": 760,
+    "fps": 30.0,
+    "frame_count": 236,
+    "duration_sec": 7.87,
+    "sampled_fps": 15.0,
+    "sampled_frame_count": 118
+  },
+  "skill_metadata": {
+    "skill_id": "low-bar-squat-standard",
+    "skill_version": "1.0.0",
+    "source_document": "AI_Engineer_Hiring_Assignment.pdf (Document_for_skill.pdf)",
+    "citation_convention": "Reference pages 1-35 (Combined PDF pages 4-38)",
+    "criteria_count": 12
+  },
+  "quality_report": {
+    "view_type": "side_view",
+    "is_side_view": true,
+    "facing_direction": "unknown",
+    "near_side": "left",
+    "pose_observed_ratio": 0.0,
+    "barbell_observed_ratio": 0.669,
+    "foot_observed_ratio": 0.0,
+    "framing_warnings": [
+      "Primary body landmarks were clearly observed in only 0% of frames.",
+      "Foot landmarks (heel/toe) were clearly observed in only 0% of frames (midfoot balance and heel lift cannot be verified when feet are cropped or blocked)."
+    ],
+    "suitable_for_assessment": false,
+    "suitability_summary": "Recording is unsuitable or incomplete for reliable side-view squat assessment. Primary body landmarks were clearly observed in only 0% of frames. Foot landmarks (heel/toe) were clearly observed in only 0% of frames (midfoot balance and heel lift cannot be verified when feet are cropped or blocked)."
+  },
+  "repetitions": [
+    {
+      "rep_index": 1,
+      "start_frame": 0,
+      "bottom_frame": 36,
+      "end_frame": 52,
+      "start_sec": 0.0,
+      "bottom_sec": 1.2,
+      "end_sec": 1.73,
+      "duration_sec": 1.73,
+      "measurements": {
+        "bottom_thigh_below_parallel_deg": null,
+        "bottom_back_angle_deg": 66.1,
+        "bottom_hip_angle_deg": null,
+        "bottom_knee_angle_deg": null,
+        "bottom_head_pitch_deg": null,
+        "early_ascent_back_angle_delta_deg": null,
+        "bar_horizontal_drift_px": 62.6,
+        "bar_horizontal_drift_fl": null,
+        "bar_mean_abs_offset_midfoot_fl": null,
+        "bar_bottom_offset_midfoot_fl": null,
+        "max_heel_lift_fl": null,
+        "turnaround_dwell_sec": 0.13,
+        "bar_observed_ratio": 0.704,
+        "pose_observed_ratio": 0.0,
+        "foot_observed_ratio": 0.0,
+        "head_observed_ratio": 0.037,
+        "hip_knee_status_at_bottom": "hip:observed, knee:occluded",
+        "measurement_notes": [
+          "Foot length reference unavailable (heel/toe obscured or cropped)."
+        ]
+      }
+    },
+    {
+      "rep_index": 2,
+      "start_frame": 84,
+      "bottom_frame": 90,
+      "end_frame": 122,
+      "start_sec": 2.8,
+      "bottom_sec": 3.0,
+      "end_sec": 4.07,
+      "duration_sec": 1.27,
+      "measurements": {
+        "bottom_thigh_below_parallel_deg": null,
+        "bottom_back_angle_deg": 64.4,
+        "bottom_hip_angle_deg": null,
+        "bottom_knee_angle_deg": null,
+        "bottom_head_pitch_deg": null,
+        "early_ascent_back_angle_delta_deg": 6.8,
+        "bar_horizontal_drift_px": 41.0,
+        "bar_horizontal_drift_fl": null,
+        "bar_mean_abs_offset_midfoot_fl": null,
+        "bar_bottom_offset_midfoot_fl": null,
+        "max_heel_lift_fl": null,
+        "turnaround_dwell_sec": 0.13,
+        "bar_observed_ratio": 0.85,
+        "pose_observed_ratio": 0.0,
+        "foot_observed_ratio": 0.0,
+        "head_observed_ratio": 0.1,
+        "hip_knee_status_at_bottom": "hip:observed, knee:occluded",
+        "measurement_notes": [
+          "Foot length reference unavailable (heel/toe obscured or cropped)."
+        ]
+      }
+    },
+    {
+      "rep_index": 3,
+      "start_frame": 140,
+      "bottom_frame": 160,
+      "end_frame": 176,
+      "start_sec": 4.67,
+      "bottom_sec": 5.33,
+      "end_sec": 5.87,
+      "duration_sec": 1.2,
+      "measurements": {
+        "bottom_thigh_below_parallel_deg": -48.6,
+        "bottom_back_angle_deg": 69.1,
+        "bottom_hip_angle_deg": 117.6,
+        "bottom_knee_angle_deg": null,
+        "bottom_head_pitch_deg": null,
+        "early_ascent_back_angle_delta_deg": null,
+        "bar_horizontal_drift_px": 38.0,
+        "bar_horizontal_drift_fl": null,
+        "bar_mean_abs_offset_midfoot_fl": null,
+        "bar_bottom_offset_midfoot_fl": null,
+        "max_heel_lift_fl": null,
+        "turnaround_dwell_sec": 0.27,
+        "bar_observed_ratio": 0.684,
+        "pose_observed_ratio": 0.0,
+        "foot_observed_ratio": 0.0,
+        "head_observed_ratio": 0.105,
+        "hip_knee_status_at_bottom": "hip:observed, knee:estimated",
+        "measurement_notes": [
+          "Foot length reference unavailable (heel/toe obscured or cropped)."
+        ]
+      }
+    },
+    {
+      "rep_index": 4,
+      "start_frame": 196,
+      "bottom_frame": 206,
+      "end_frame": 228,
+      "start_sec": 6.53,
+      "bottom_sec": 6.87,
+      "end_sec": 7.6,
+      "duration_sec": 1.07,
+      "measurements": {
+        "bottom_thigh_below_parallel_deg": null,
+        "bottom_back_angle_deg": 75.0,
+        "bottom_hip_angle_deg": null,
+        "bottom_knee_angle_deg": null,
+        "bottom_head_pitch_deg": -33.7,
+        "early_ascent_back_angle_delta_deg": -7.5,
+        "bar_horizontal_drift_px": 47.7,
+        "bar_horizontal_drift_fl": null,
+        "bar_mean_abs_offset_midfoot_fl": null,
+        "bar_bottom_offset_midfoot_fl": null,
+        "max_heel_lift_fl": null,
+        "turnaround_dwell_sec": 0.07,
+        "bar_observed_ratio": 0.471,
+        "pose_observed_ratio": 0.0,
+        "foot_observed_ratio": 0.0,
+        "head_observed_ratio": 0.176,
+        "hip_knee_status_at_bottom": "hip:observed, knee:occluded",
+        "measurement_notes": [
+          "Foot length reference unavailable (heel/toe obscured or cropped).",
+          "Barbell directly observed in <50% of rep frames."
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "rep_index": null,
+      "criterion_id": "squat_depth",
+      "criterion_name": "Full Squat Depth (Hip Below Top of Patella)",
+      "category": "side_view_assessable",
+      "observability": "assessable",
+      "source_citations": [
+        "Ref p. 2 (Combined p. 5), Figure 2-1: 'The top of the patella (A) and the hip joint, as identified by the apex in the crease of the shorts (B). The B side of the plane formed by these two points must drop below parallel with the ground.'",
+        "Ref p. 15 (Combined p. 18), Squat Depth \u2013 Safety and Importance: 'Correctly is deep, with hips dropping below level with the top of the patellas.'",
+        "Ref p. 17 (Combined p. 20), Figure 2-10: Distinguishes half-squat (undersurface of thigh parallel) from true parallel squat.",
+        "Ref p. 35 (Combined p. 38), The Important Things You're Going to Do Wrong: Depth."
+      ],
+      "result": "cannot_assess",
+      "timestamp_sec": null,
+      "frame_index": null,
+      "observed_measurement": null,
+      "measurement_basis": "unobservable",
+      "explanation": "Primary body landmarks were observed in only 0% of frames (poor framing or severe occlusion). Recording is unsuitable or incomplete for reliable side-view squat assessment. Primary body landmarks were clearly observed in only 0% of frames. Foot landmarks (heel/toe) were clearly observed in only 0% of frames (midfoot balance and heel lift cannot be verified when feet are cropped or blocked).",
+      "uncertainty_note": "Side-view camera geometry or visual occlusion prevents reliable verification.",
+      "actionable_feedback": "Cannot reliably assess depth because the hip or knee landmark is occluded, out of frame, or tracked with insufficient confidence at the bottom position."
+    },
+    {
+      "rep_index": null,
+      "criterion_id": "bar_path_midfoot",
+      "criterion_name": "Vertical Bar Path Over Midfoot",
+      "category": "side_view_assessable",
+      "observability": "assessable",
+      "source_citations": [
+        "Ref pp. 6\u201311 (Combined pp. 9\u201314), Loaded Human Movement & Figures 2-3 to 2-7: 'a straight vertical line is also the most efficient bar path' and 'keeping the bar directly over the midfoot through the complete ROM constitutes the most efficient way the work should be done.'",
+        "Ref p. 8 (Combined p. 11): At light weights, bar may sit slightly forward of midfoot; as weight increases, balance calibrates strictly over midfoot.",
+        "Ref p. 32 (Combined p. 35), Figure 2-22: 'Flopping forward allows the bar to drop forward of the midfoot.'"
+      ],
+      "result": "cannot_assess",
+      "timestamp_sec": null,
+      "frame_index": null,
+      "observed_measurement": null,
+      "measurement_basis": "unobservable",
+      "explanation": "Primary body landmarks were observed in only 0% of frames (poor framing or severe occlusion). Recording is unsuitable or incomplete for reliable side-view squat assessment. Primary body landmarks were clearly observed in only 0% of frames. Foot landmarks (heel/toe) were clearly observed in only 0% of frames (midfoot balance and heel lift cannot be verified when feet are cropped or blocked).",
+      "uncertainty_note": "Side-view camera geometry or visual occlusion prevents reliable verification.",
+      "actionable_feedback": "Cannot assess bar-over-midfoot balance because the barbell or foot landmarks (heel/toe) were occluded, cropped out of frame, or had too few direct observations."
+    },
+    {
+      "rep_index": null,
+      "criterion_id": "back_angle",
+      "criterion_name": "Torso / Back Angle (~45\u00b0 Inclined, Not Vertical, No Collapse)",
+      "category": "side_view_assessable",
+      "observability": "assessable",
+      "source_citations": [
+        "Ref p. 9 (Combined p. 12), Figure 2-5: 'The back angle is formed by the plane of the torso and the floor.'",
+        "Ref p. 22 (Combined p. 25), Figure 2-13: 'Notice that your back is inclined at about a 45-degree angle, not at all vertical.'",
+        "Ref p. 32\u201333 (Combined pp. 35\u201336), Figure 2-22: 'Balance problems usually indicate a back angle that is too vertical... Flopping forward allows the bar to drop forward of the midfoot.'",
+        "Ref p. 35 (Combined p. 38), Back angle: 'Your back will (usually) be too vertical... or your back will be too horizontal, due to your failure to keep your chest up.'"
+      ],
+      "result": "cannot_assess",
+      "timestamp_sec": null,
+      "frame_index": null,
+      "observed_measurement": null,
+      "measurement_basis": "unobservable",
+      "explanation": "Primary body landmarks were observed in only 0% of frames (poor framing or severe occlusion). Recording is unsuitable or incomplete for reliable side-view squat assessment. Primary body landmarks were clearly observed in only 0% of frames. Foot landmarks (heel/toe) were clearly observed in only 0% of frames (midfoot balance and heel lift cannot be verified when feet are cropped or blocked).",
+      "uncertainty_note": "Side-view camera geometry or visual occlusion prevents reliable verification.",
+      "actionable_feedback": "Cannot assess back angle because shoulder or hip landmarks were occluded or low-confidence at the bottom position."
+    },
+    {
+      "rep_index": null,
+      "criterion_id": "hip_drive_ascent",
+      "criterion_name": "Hip Drive & Turnaround Out of the Bottom",
+      "category": "side_view_assessable",
+      "observability": "assessable",
+      "source_citations": [
+        "Ref p. 1 (Combined p. 4): 'hip drive, which is best thought of as a shoving-up of the sacral area of the lower back.'",
+        "Ref pp. 2\u20133, 16, 32 (Combined pp. 5\u20136, 19, 35): Stretch reflex / slight rebound out of bottom ('don't stop at the bottom').",
+        "Ref pp. 22\u201323 (Combined pp. 25\u201326), Figure 2-14: 'drive your butt straight up in the air. Up, not forward.'",
+        "Ref p. 35 (Combined p. 38), Hip drive: 'You will lift your chest instead of driving your hips up. This will kill your power out of the bottom by making your back angle too vertical.'"
+      ],
+      "result": "cannot_assess",
+      "timestamp_sec": null,
+      "frame_index": null,
+      "observed_measurement": null,
+      "measurement_basis": "unobservable",
+      "explanation": "Primary body landmarks were observed in only 0% of frames (poor framing or severe occlusion). Recording is unsuitable or incomplete for reliable side-view squat assessment. Primary body landmarks were clearly observed in only 0% of frames. Foot landmarks (heel/toe) were clearly observed in only 0% of frames (midfoot balance and heel lift cannot be verified when feet are cropped or blocked).",
+      "uncertainty_note": "Side-view camera geometry or visual occlusion prevents reliable verification.",
+      "actionable_feedback": "Cannot assess hip drive dynamics because hip or shoulder tracking was lost or uncertain during the bottom turnaround and early ascent."
+    },
+    {
+      "rep_index": null,
+      "criterion_id": "foot_stability",
+      "criterion_name": "Feet Flat on Floor (Heels Down)",
+      "category": "side_view_assessable",
+      "observability": "assessable",
+      "source_citations": [
+        "Ref p. 10 (Combined p. 13), Figure 2-6: Midfoot balance against the floor.",
+        "Ref p. 22 (Combined p. 25), Figure 2-13: 'Your feet are flat on the floor... heels down.'",
+        "Ref p. 24 (Combined p. 27): 'with knees out, toes out, and heels down.'"
+      ],
+      "result": "cannot_assess",
+      "timestamp_sec": null,
+      "frame_index": null,
+      "observed_measurement": null,
+      "measurement_basis": "unobservable",
+      "explanation": "Primary body landmarks were observed in only 0% of frames (poor framing or severe occlusion). Recording is unsuitable or incomplete for reliable side-view squat assessment. Primary body landmarks were clearly observed in only 0% of frames. Foot landmarks (heel/toe) were clearly observed in only 0% of frames (midfoot balance and heel lift cannot be verified when feet are cropped or blocked).",
+      "uncertainty_note": "Side-view camera geometry or visual occlusion prevents reliable verification.",
+      "actionable_feedback": "Cannot assess foot stability because the shoes/heels/toes were cropped out of frame, occluded by rack plates, or low-confidence."
+    },
+    {
+      "rep_index": null,
+      "criterion_id": "eye_gaze_neck",
+      "criterion_name": "Eye Gaze Down (4-5 ft Ahead) & Neutral Cervical Spine",
+      "category": "side_view_partial",
+      "observability": "partially_assessable",
+      "source_citations": [
+        "Ref p. 22 (Combined p. 25): 'And your eyes are looking down at the floor a few feet in front of you.'",
+        "Ref pp. 23\u201326 (Combined pp. 26\u201329), Figures 2-15 & 2-16: 'fix your eyes on a position on the floor 4 or 5 feet in front of you... looking up at the ceiling... places the cervical spine in extreme overextension' and slacks the hamstrings.",
+        "Ref p. 35 (Combined p. 38), Eye gaze: 'You will fail to look down. This will kill your hip drive.'"
+      ],
+      "result": "cannot_assess",
+      "timestamp_sec": null,
+      "frame_index": null,
+      "observed_measurement": null,
+      "measurement_basis": "unobservable",
+      "explanation": "Primary body landmarks were observed in only 0% of frames (poor framing or severe occlusion). Recording is unsuitable or incomplete for reliable side-view squat assessment. Primary body landmarks were clearly observed in only 0% of frames. Foot landmarks (heel/toe) were clearly observed in only 0% of frames (midfoot balance and heel lift cannot be verified when feet are cropped or blocked).",
+      "uncertainty_note": "Side-view camera geometry or visual occlusion prevents reliable verification.",
+      "actionable_feedback": "Cannot reliably assess eye gaze or cervical angle from this video because facial/head landmarks were occluded (e.g., by barbell plates) or exact gaze direction cannot be determined."
+    },
+    {
+      "rep_index": null,
+      "criterion_id": "bar_placement_low_bar",
+      "criterion_name": "Low-Bar Placement (Below Spine of Scapula)",
+      "category": "side_view_partial",
+      "observability": "partially_assessable",
+      "source_citations": [
+        "Ref p. 13 (Combined p. 16): 'right below the spine of the scapula \u2013 that bump on your shoulder blade.'",
+        "Ref p. 14 (Combined p. 17): High-bar placement on traps forces a more vertical back angle.",
+        "Ref pp. 29\u201330 (Combined pp. 32\u201333), Figure 2-19: Bar rests on 'shelf' under traps and on top of posterior deltoids.",
+        "Ref p. 35 (Combined p. 38), Bar placement: 'You will place the bar too high on your back.'"
+      ],
+      "result": "cannot_assess",
+      "timestamp_sec": null,
+      "frame_index": null,
+      "observed_measurement": null,
+      "measurement_basis": "unobservable",
+      "explanation": "Primary body landmarks were observed in only 0% of frames (poor framing or severe occlusion). Recording is unsuitable or incomplete for reliable side-view squat assessment. Primary body landmarks were clearly observed in only 0% of frames. Foot landmarks (heel/toe) were clearly observed in only 0% of frames (midfoot balance and heel lift cannot be verified when feet are cropped or blocked).",
+      "uncertainty_note": "Side-view camera geometry or visual occlusion prevents reliable verification.",
+      "actionable_feedback": "Cannot reliably verify exact scapular spine bar placement from a side-view video because weight plates and arms obscure the upper back and bony landmarks cannot be palpated visually (Ref pp. 29\u201330)."
+    },
+    {
+      "rep_index": null,
+      "criterion_id": "unrack_walkout_rerack",
+      "criterion_name": "Rack Height, Symmetrical Unrack & Step-Back Walkout",
+      "category": "side_view_partial",
+      "observability": "conditionally_assessable",
+      "source_citations": [
+        "Ref pp. 26\u201327 (Combined pp. 29\u201330): Set rack height at mid-sternum (better slightly low than high).",
+        "Ref pp. 30\u201331 (Combined pp. 33\u201334), Figure 2-21: Always step BACK out of the rack in ~1 step; unrack with both feet under the bar, never a lunge.",
+        "Ref p. 33 (Combined p. 36): Re-rack by walking forward until bar touches rack uprights."
+      ],
+      "result": "cannot_assess",
+      "timestamp_sec": null,
+      "frame_index": null,
+      "observed_measurement": null,
+      "measurement_basis": "unobservable",
+      "explanation": "Primary body landmarks were observed in only 0% of frames (poor framing or severe occlusion). Recording is unsuitable or incomplete for reliable side-view squat assessment. Primary body landmarks were clearly observed in only 0% of frames. Foot landmarks (heel/toe) were clearly observed in only 0% of frames (midfoot balance and heel lift cannot be verified when feet are cropped or blocked).",
+      "uncertainty_note": "Side-view camera geometry or visual occlusion prevents reliable verification.",
+      "actionable_feedback": "Unrack, rack height, and walkout were not clearly captured with rack hardware visible in this recording (many clips begin after walkout)."
+    },
+    {
+      "rep_index": null,
+      "criterion_id": "stance_width_and_toes",
+      "criterion_name": "Stance Width (Shoulder-Width) & Toe-Out (~30\u00b0)",
+      "category": "not_side_view_assessable",
+      "observability": "cannot_assess_from_side_view",
+      "source_citations": [
+        "Ref p. 14 (Combined p. 17): 'moderate stance with shoulder-width heels, toes pointing out at about 30 degrees.'",
+        "Ref pp. 19\u201320 (Combined pp. 22\u201323), Figure 2-12: Map of foot placement and heel placement by shoulder width.",
+        "Ref p. 35 (Combined p. 38), Stance."
+      ],
+      "result": "cannot_assess",
+      "timestamp_sec": null,
+      "frame_index": null,
+      "observed_measurement": null,
+      "measurement_basis": "unobservable",
+      "explanation": "Primary body landmarks were observed in only 0% of frames (poor framing or severe occlusion). Recording is unsuitable or incomplete for reliable side-view squat assessment. Primary body landmarks were clearly observed in only 0% of frames. Foot landmarks (heel/toe) were clearly observed in only 0% of frames (midfoot balance and heel lift cannot be verified when feet are cropped or blocked).",
+      "uncertainty_note": "Side-view camera geometry or visual occlusion prevents reliable verification.",
+      "actionable_feedback": "Cannot assess stance width or 30\u00b0 toe-out angle from a 2D side-view camera because mediolateral heel spacing and foot splay lie perpendicular to the camera plane. Record a front or 45\u00b0 front-oblique angle to verify (Ref pp. 19\u201320)."
+    },
+    {
+      "rep_index": null,
+      "criterion_id": "knee_tracking_out",
+      "criterion_name": "Knees Shoved Out Parallel to Feet",
+      "category": "not_side_view_assessable",
+      "observability": "cannot_assess_from_side_view",
+      "source_citations": [
+        "Ref p. 14 (Combined p. 17): 'knees shoved out so that the thighs stay parallel to the feet.'",
+        "Ref pp. 21\u201322 (Combined pp. 24\u201325), Figure 2-13: Push knees out parallel to feet.",
+        "Ref p. 33, 35 (Combined pp. 36, 38), Knee position: 'Most people who have problems with the squat... do not shove their knees out enough.'"
+      ],
+      "result": "cannot_assess",
+      "timestamp_sec": null,
+      "frame_index": null,
+      "observed_measurement": null,
+      "measurement_basis": "unobservable",
+      "explanation": "Primary body landmarks were observed in only 0% of frames (poor framing or severe occlusion). Recording is unsuitable or incomplete for reliable side-view squat assessment. Primary body landmarks were clearly observed in only 0% of frames. Foot landmarks (heel/toe) were clearly observed in only 0% of frames (midfoot balance and heel lift cannot be verified when feet are cropped or blocked).",
+      "uncertainty_note": "Side-view camera geometry or visual occlusion prevents reliable verification.",
+      "actionable_feedback": "Cannot assess lateral knee tracking (knees-out vs valgus collapse) from a pure 2D side-view recording; requires a front or 45\u00b0 front-oblique view (Ref pp. 14, 22, 33)."
+    },
+    {
+      "rep_index": null,
+      "criterion_id": "grip_and_wrists",
+      "criterion_name": "Even Grip, Thumbs-on-Top & Straight Wrists",
+      "category": "not_side_view_assessable",
+      "observability": "cannot_assess_from_side_view",
+      "source_citations": [
+        "Ref pp. 27\u201329 (Combined pp. 30\u201332), Figures 2-17 & 2-18: Even grip between knurl markings, thumbs on top of bar, wrists straight in line with forearms, elbows lifted."
+      ],
+      "result": "cannot_assess",
+      "timestamp_sec": null,
+      "frame_index": null,
+      "observed_measurement": null,
+      "measurement_basis": "unobservable",
+      "explanation": "Primary body landmarks were observed in only 0% of frames (poor framing or severe occlusion). Recording is unsuitable or incomplete for reliable side-view squat assessment. Primary body landmarks were clearly observed in only 0% of frames. Foot landmarks (heel/toe) were clearly observed in only 0% of frames (midfoot balance and heel lift cannot be verified when feet are cropped or blocked).",
+      "uncertainty_note": "Side-view camera geometry or visual occlusion prevents reliable verification.",
+      "actionable_feedback": "Cannot assess grip symmetry, thumb placement, or wrist alignment from a side-view camera (hands/wrists are occluded by plates and lateral perspective). Record a rear 45\u00b0 angle to inspect upper-back/wrist setup (Ref pp. 27\u201329)."
+    },
+    {
+      "rep_index": null,
+      "criterion_id": "breath_bracing",
+      "criterion_name": "Valsalva Breath Hold & Trunk Bracing",
+      "category": "not_side_view_assessable",
+      "observability": "cannot_assess_from_side_view",
+      "source_citations": [
+        "Ref p. 32 (Combined p. 35): 'Now, take a big breath and hold it... and squat.'"
+      ],
+      "result": "cannot_assess",
+      "timestamp_sec": null,
+      "frame_index": null,
+      "observed_measurement": null,
+      "measurement_basis": "unobservable",
+      "explanation": "Primary body landmarks were observed in only 0% of frames (poor framing or severe occlusion). Recording is unsuitable or incomplete for reliable side-view squat assessment. Primary body landmarks were clearly observed in only 0% of frames. Foot landmarks (heel/toe) were clearly observed in only 0% of frames (midfoot balance and heel lift cannot be verified when feet are cropped or blocked).",
+      "uncertainty_note": "Side-view camera geometry or visual occlusion prevents reliable verification.",
+      "actionable_feedback": "Cannot verify breathing or intra-abdominal Valsalva bracing from side-view video alone (Ref p. 32)."
+    }
+  ],
+  "overall_summary": {
+    "total_reps_detected": 4,
+    "meets_count": 0,
+    "does_not_meet_count": 0,
+    "cannot_assess_count": 12,
+    "headline": "Detected 4 rep(s): 0 check(s) met standard, 0 need correction, 12 cannot be assessed from this recording.",
+    "key_strengths": [],
+    "priority_corrections": [],
+    "unassessable_limitations": [
+      "Full Squat Depth (Hip Below Top of Patella) (assessable): Primary body landmarks were observed in only 0% of frames (poor framing or severe occlusion). Recording is unsuitable or incomplete for reliable side-view squat assessment. Primary body landmarks were clearly observed in only 0% of frames. Foot landmarks (heel/toe) were clearly observed in only 0% of frames (midfoot balance and heel lift cannot be verified when feet are cropped or blocked).",
+      "Vertical Bar Path Over Midfoot (assessable): Primary body landmarks were observed in only 0% of frames (poor framing or severe occlusion). Recording is unsuitable or incomplete for reliable side-view squat assessment. Primary body landmarks were clearly observed in only 0% of frames. Foot landmarks (heel/toe) were clearly observed in only 0% of frames (midfoot balance and heel lift cannot be verified when feet are cropped or blocked).",
+      "Torso / Back Angle (~45\u00b0 Inclined, Not Vertical, No Collapse) (assessable): Primary body landmarks were observed in only 0% of frames (poor framing or severe occlusion). Recording is unsuitable or incomplete for reliable side-view squat assessment. Primary body landmarks were clearly observed in only 0% of frames. Foot landmarks (heel/toe) were clearly observed in only 0% of frames (midfoot balance and heel lift cannot be verified when feet are cropped or blocked).",
+      "Hip Drive & Turnaround Out of the Bottom (assessable): Primary body landmarks were observed in only 0% of frames (poor framing or severe occlusion). Recording is unsuitable or incomplete for reliable side-view squat assessment. Primary body landmarks were clearly observed in only 0% of frames. Foot landmarks (heel/toe) were clearly observed in only 0% of frames (midfoot balance and heel lift cannot be verified when feet are cropped or blocked).",
+      "Feet Flat on Floor (Heels Down) (assessable): Primary body landmarks were observed in only 0% of frames (poor framing or severe occlusion). Recording is unsuitable or incomplete for reliable side-view squat assessment. Primary body landmarks were clearly observed in only 0% of frames. Foot landmarks (heel/toe) were clearly observed in only 0% of frames (midfoot balance and heel lift cannot be verified when feet are cropped or blocked).",
+      "Eye Gaze Down (4-5 ft Ahead) & Neutral Cervical Spine (partially_assessable): Primary body landmarks were observed in only 0% of frames (poor framing or severe occlusion). Recording is unsuitable or incomplete for reliable side-view squat assessment. Primary body landmarks were clearly observed in only 0% of frames. Foot landmarks (heel/toe) were clearly observed in only 0% of frames (midfoot balance and heel lift cannot be verified when feet are cropped or blocked).",
+      "Low-Bar Placement (Below Spine of Scapula) (partially_assessable): Primary body landmarks were observed in only 0% of frames (poor framing or severe occlusion). Recording is unsuitable or incomplete for reliable side-view squat assessment. Primary body landmarks were clearly observed in only 0% of frames. Foot landmarks (heel/toe) were clearly observed in only 0% of frames (midfoot balance and heel lift cannot be verified when feet are cropped or blocked).",
+      "Rack Height, Symmetrical Unrack & Step-Back Walkout (conditionally_assessable): Primary body landmarks were observed in only 0% of frames (poor framing or severe occlusion). Recording is unsuitable or incomplete for reliable side-view squat assessment. Primary body landmarks were clearly observed in only 0% of frames. Foot landmarks (heel/toe) were clearly observed in only 0% of frames (midfoot balance and heel lift cannot be verified when feet are cropped or blocked).",
+      "Stance Width (Shoulder-Width) & Toe-Out (~30\u00b0) (cannot_assess_from_side_view): Primary body landmarks were observed in only 0% of frames (poor framing or severe occlusion). Recording is unsuitable or incomplete for reliable side-view squat assessment. Primary body landmarks were clearly observed in only 0% of frames. Foot landmarks (heel/toe) were clearly observed in only 0% of frames (midfoot balance and heel lift cannot be verified when feet are cropped or blocked).",
+      "Knees Shoved Out Parallel to Feet (cannot_assess_from_side_view): Primary body landmarks were observed in only 0% of frames (poor framing or severe occlusion). Recording is unsuitable or incomplete for reliable side-view squat assessment. Primary body landmarks were clearly observed in only 0% of frames. Foot landmarks (heel/toe) were clearly observed in only 0% of frames (midfoot balance and heel lift cannot be verified when feet are cropped or blocked).",
+      "Even Grip, Thumbs-on-Top & Straight Wrists (cannot_assess_from_side_view): Primary body landmarks were observed in only 0% of frames (poor framing or severe occlusion). Recording is unsuitable or incomplete for reliable side-view squat assessment. Primary body landmarks were clearly observed in only 0% of frames. Foot landmarks (heel/toe) were clearly observed in only 0% of frames (midfoot balance and heel lift cannot be verified when feet are cropped or blocked).",
+      "Valsalva Breath Hold & Trunk Bracing (cannot_assess_from_side_view): Primary body landmarks were observed in only 0% of frames (poor framing or severe occlusion). Recording is unsuitable or incomplete for reliable side-view squat assessment. Primary body landmarks were clearly observed in only 0% of frames. Foot landmarks (heel/toe) were clearly observed in only 0% of frames (midfoot balance and heel lift cannot be verified when feet are cropped or blocked)."
+    ],
+    "llm_coaching_note": null
+  },
+  "source_video_url": "/api/jobs/40faea0c80e6/video",
+  "annotated_video_url": "/api/jobs/40faea0c80e6/annotated-video"
+}

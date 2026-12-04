@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barbell Squat Coach · Document-Grounded AI Form Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">SQ</div>
+      <div>
+        <h1>Barbell Squat Coach</h1>
+        <p class="subtitle">Side-view movement tracking &amp; feedback grounded in the reference squat standard</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button id="btn-view-skill" class="btn btn-ghost">Inspect Agent Skill</button>
+      <button id="btn-new-upload" class="btn btn-primary hidden">Analyze Another Video</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- UPLOAD & RECORDING REQUIREMENTS -->
+    <section id="upload-section" class="upload-grid">
+      <div class="card dropzone-card">
+        <h2>Upload a Side-View Squat Video</h2>
+        <p class="muted">
+          Upload a side-view barbell squat clip. The pipeline runs locally on your uploaded file:
+          pose estimation, barbell path tracking, repetition segmentation, and skill-driven assessment.
+        </p>
+
+        <div id="dropzone" class="dropzone" tabindex="0">
+          <input id="file-input" type="file" accept=".mp4,.mov,.webm,.mkv,.avi,video/*" hidden />
+          <div class="dropzone-icon">&#9654;</div>
+          <p class="dropzone-title">Drag &amp; drop your video here, or <span class="link-accent">browse files</span></p>
+          <p class="dropzone-meta" id="upload-limits-text">
+            Supported: MP4, MOV, WebM, MKV, AVI &middot; Max 150 MB &middot; Max 90 seconds
+          </p>
+        </div>
+
+        <div id="sample-bar" class="sample-bar hidden">
+          <span class="sample-label">Or upload a real test clip through the pipeline:</span>
+          <div id="sample-buttons" class="sample-buttons"></div>
+        </div>
+
+        <!-- Progress & Error State -->
+        <div id="progress-panel" class="progress-panel hidden">
+          <div class="progress-header">
+            <span id="progress-stage">Uploading video...</span>
+            <span id="progress-pct" class="mono">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+          </div>
+          <p class="progress-sub muted" id="progress-sub">
+            Tracking landmarks, barbell path, and evaluating each repetition against the reference skill.
+          </p>
+        </div>
+
+        <div id="error-banner" class="alert alert-error hidden">
+          <strong>Analysis failed:</strong> <span id="error-text"></span>
+        </div>
+      </div>
+
+      <aside class="card guide-card">
+        <h3>Recording &amp; Assessment Guide</h3>
+        <ul class="guide-list">
+          <li>
+            <strong>True Side View (90&deg;):</strong> Place the camera perpendicular to your torso/barbell at roughly hip height so depth, back angle, and bar-over-midfoot balance are undistorted.
+          </li>
+          <li>
+            <strong>Full Body in Frame:</strong> Keep your head, barbell plates, and shoes (heel + toe) inside the frame throughout the set.
+          </li>
+          <li>
+            <strong>What Side View Can &amp; Cannot Check:</strong>
+            Depth, bar path, midfoot balance, torso angle, hip drive, and heel lift are assessable. Stance width, 30&deg; toe-out, knee tracking (knees out), and grip/wrist alignment cannot be reliably measured from 2D side view and will be marked <em>Cannot Assess</em>.
+          </li>
+          <li>
+            <strong>Observed vs. Estimated:</strong> Solid markers denote directly observed landmarks; dashed rings mark estimates (e.g., midpoint of heel/toe or shoulder behind a large bumper plate); red &times; marks occluded points.
+          </li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- RESULTS WORKSPACE -->
+    <section id="results-section" class="results-layout hidden">
+      <!-- Left Column: Video + Interactive Canvas Overlay -->
+      <div class="video-column">
+        <div class="card video-card">
+          <div class="video-stage" id="video-stage">
+            <video id="video-player" playsinline preload="auto"></video>
+            <canvas id="overlay-canvas"></canvas>
+            <div id="hud-pill" class="hud-pill"></div>
+          </div>
+
+          <div class="playback-controls">
+            <div class="transport-row">
+              <button id="btn-play" class="btn btn-sm btn-primary">Play</button>
+              <button id="btn-step-back" class="btn btn-sm btn-ghost" title="Step back 1 frame">-1f</button>
+              <button id="btn-step-fwd" class="btn btn-sm btn-ghost" title="Step forward 1 frame">+1f</button>
+              <input id="scrubber" type="range" min="0" max="1" step="0.01" value="0" />
+              <span id="time-readout" class="mono time-readout">0.00s / 0.00s</span>
+              <select id="speed-select" class="select-sm" title="Playback speed">
+                <option value="0.25">0.25x</option>
+                <option value="0.5">0.5x</option>
+                <option value="1" selected>1.0x</option>
+              </select>
+            </div>
+
+            <div class="overlay-toggles">
+              <label class="toggle-chip"><input type="checkbox" id="tog-skeleton" checked /> Skeleton</label>
+              <label class="toggle-chip"><input type="checkbox" id="tog-barpath" checked /> Bar Path</label>
+              <label class="toggle-chip"><input type="checkbox" id="tog-guides" checked /> Midfoot &amp; Depth</label>
+              <label class="toggle-chip"><input type="checkbox" id="tog-hud" checked /> Angle HUD</label>
+              <a id="btn-download-mp4" class="btn btn-sm btn-ghost" href="#" download>Export Annotated MP4</a>
+            </div>
+
+            <div class="legend-row">
+              <span><i class="dot dot-obs"></i> Observed</span>
+              <span><i class="dot dot-est"></i> Estimated / Behind Plate</span>
+              <span><i class="dot dot-occ"></i> Occluded</span>
+              <span><i class="line-swatch line-desc"></i> Descent Path</span>
+              <span><i class="line-swatch line-asc"></i> Ascent Path</span>
+              <span><i class="line-swatch line-mid"></i> Midfoot Plumb</span>
+            </div>
+          </div>
+
+          <!-- Rep Quick Jump Strip -->
+          <div id="rep-jump-strip" class="rep-jump-strip"></div>
+        </div>
+
+        <!-- Quality & Framing Diagnostics -->
+        <div id="quality-card" class="card quality-card"></div>
+      </div>
+
+      <!-- Right Column: Overall Summary & Structured Findings -->
+      <div class="feedback-column">
+        <div id="summary-card" class="card summary-card">
+          <div class="summary-top">
+            <div>
+              <span class="eyebrow" id="skill-badge">Skill v1.0.0</span>
+              <h2 id="summary-headline">Assessment Summary</h2>
+            </div>
+            <button id="btn-reassess" class="btn btn-sm btn-ghost" title="Re-evaluate telemetry using current rules.yaml">
+              Re-run Skill
+            </button>
+          </div>
+
+          <div class="kpi-row" id="kpi-row"></div>
+          <div id="llm-note-box" class="llm-note hidden"></div>
+          <div id="summary-lists" class="summary-lists"></div>
+          <div class="llm-note" style="margin-top:12px;background:rgba(251,191,36,0.08);border-color:rgba(251,191,36,0.28);font-size:0.8rem">
+            <strong>How Missing or Uncertain Evidence Is Handled:</strong>
+            When a body part is occluded (e.g., head/shoulder behind a weight plate), cropped from frame, recorded from a non-side angle, or falls inside a landmark-proxy uncertainty band around parallel, the agent outputs <span class="mono">cannot_assess</span> instead of inventing precision. Operational tolerances (noted per finding) approximate qualitative book standards (e.g., <em>"about 45&deg;"</em>, <em>"over midfoot"</em>) rather than claiming hard numeric cutoffs from the text.
+          </div>
+        </div>
+
+        <div class="card findings-card">
+          <div class="findings-header">
+            <h3>Structured Repetition Findings</h3>
+            <div class="filter-controls">
+              <div id="rep-tabs" class="pill-group"></div>
+              <div id="outcome-filters" class="pill-group">
+                <button class="pill active" data-outcome="all">All</button>
+                <button class="pill" data-outcome="does_not_meet_standard">Needs Fix</button>
+                <button class="pill" data-outcome="meets_standard">Meets</button>
+                <button class="pill" data-outcome="cannot_assess">Cannot Assess</button>
+              </div>
+            </div>
+          </div>
+          <div id="findings-list" class="findings-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Skill Inspector Modal -->
+  <div id="skill-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="skill-modal-close"></div>
+    <div class="modal-content card">
+      <div class="modal-header">
+        <div>
+          <h2>Document-Derived Assessment Skill</h2>
+          <p class="muted" id="skill-modal-meta"></p>
+        </div>
+        <button id="btn-close-modal" class="btn btn-sm btn-ghost">Close</button>
+      </div>
+      <div class="modal-body">
+        <div class="skill-tabs">
+          <button class="pill active" id="tab-rules-btn">Structured Criteria (rules.yaml)</button>
+          <button class="pill" id="tab-md-btn">Skill Instructions (SKILL.md)</button>
+        </div>
+        <div id="skill-rules-view" class="skill-rules-grid"></div>
+        <pre id="skill-md-view" class="skill-md-pre hidden"></pre>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
