@@ -2,6 +2,7 @@ const state = {
   jobId: null,
   analysis: null,
   pollTimer: null,
+  isUploading: false,
   activeRepFilter: "all",
   activeOutcomeFilter: "all",
   rafId: null,
@@ -100,7 +101,13 @@ function setupUploadListeners() {
 }
 
 async function uploadSampleViaPipeline(url, filename) {
+  if (state.isUploading) return;
   showError(null);
+  state.analysis = null;
+  if (state.pollTimer) {
+    clearInterval(state.pollTimer);
+    state.pollTimer = null;
+  }
   setProgress(2, `Fetching sample file (${filename})...`);
   try {
     const resp = await fetch(url);
@@ -114,6 +121,13 @@ async function uploadSampleViaPipeline(url, filename) {
 }
 
 function uploadFile(file) {
+  if (state.isUploading) return;
+  state.isUploading = true;
+  state.analysis = null;
+  if (state.pollTimer) {
+    clearInterval(state.pollTimer);
+    state.pollTimer = null;
+  }
   showError(null);
   setProgress(1, `Uploading ${file.name}...`);
 
@@ -136,6 +150,7 @@ function uploadFile(file) {
       state.jobId = data.job_id;
       startPolling(data.job_id);
     } else {
+      state.isUploading = false;
       let msg = `Upload failed (HTTP ${xhr.status}).`;
       try {
         const j = JSON.parse(xhr.responseText);
@@ -147,6 +162,7 @@ function uploadFile(file) {
   };
 
   xhr.onerror = () => {
+    state.isUploading = false;
     progressPanel.classList.add("hidden");
     showError("Network error while uploading video.");
   };
@@ -166,17 +182,20 @@ function startPolling(jobId) {
       if (job.status === "completed") {
         clearInterval(state.pollTimer);
         state.pollTimer = null;
+        state.isUploading = false;
         state.analysis = job;
         renderAnalysisResult(job);
       } else if (job.status === "failed") {
         clearInterval(state.pollTimer);
         state.pollTimer = null;
+        state.isUploading = false;
         progressPanel.classList.add("hidden");
         showError(job.error_message || "Video analysis failed.");
       }
     } catch (err) {
       clearInterval(state.pollTimer);
       state.pollTimer = null;
+      state.isUploading = false;
       progressPanel.classList.add("hidden");
       showError(err.message);
     }
@@ -206,6 +225,17 @@ function renderAnalysisResult(job) {
   uploadSection.classList.add("hidden");
   resultsSection.classList.remove("hidden");
   btnNewUpload.classList.remove("hidden");
+  el("reassess-status").classList.add("hidden");
+
+  // Adapt video stage aspect/height cleanly for landscape vs. portrait recordings
+  const stage = el("video-stage");
+  if (job.video_info && job.video_info.width && job.video_info.height) {
+    const isLandscape = job.video_info.width > job.video_info.height;
+    stage.style.height = isLandscape ? "auto" : "540px";
+    stage.style.aspectRatio = isLandscape
+      ? `${job.video_info.width} / ${job.video_info.height}`
+      : "";
+  }
 
   // Video setup
   videoEl.src = job.source_video_url;
@@ -232,7 +262,7 @@ function renderAnalysisResult(job) {
   renderSummaryCard(job);
   renderRepTabs(job.repetitions);
   renderFindings();
-  startRenderLoop();
+  drawCurrentOverlay();
 }
 
 function renderQualityCard(q, info) {
@@ -350,12 +380,16 @@ function renderFindings() {
       const repTag = f.rep_index ? `Rep ${f.rep_index}` : "Set / Side-View Limit";
       const outcomeLabel = f.result.replaceAll("_", " ");
       const jumpBtn =
-        f.timestamp_sec !== null
-          ? `<button class="jump-btn mono" onclick="window.jumpToTime(${f.timestamp_sec})">Jump to ${f.timestamp_sec.toFixed(2)}s · Frame #${f.frame_index}</button>`
+        f.timestamp_sec !== null && f.timestamp_sec !== undefined
+          ? `<button class="jump-btn mono" onclick="window.jumpToTime(${f.timestamp_sec})">Jump to ${f.timestamp_sec.toFixed(2)}s · Frame #${f.frame_index ?? "--"}</button>`
           : "";
       const obsBadge = f.observed_measurement
         ? `<span class="basis-chip mono">${escapeHtml(f.observed_measurement)}</span>`
         : "";
+      const cameraLimitBadge =
+        f.observability === "cannot_assess_from_side_view"
+          ? `<span class="basis-chip camera-limit-chip">Side-view camera limit</span>`
+          : "";
       const uncHtml = f.uncertainty_note
         ? `<div class="finding-uncertainty"><strong>Uncertainty / Proxy Note:</strong> ${escapeHtml(f.uncertainty_note)}</div>`
         : "";
@@ -375,6 +409,7 @@ function renderFindings() {
           <div class="finding-meta">
             ${jumpBtn}
             ${obsBadge}
+            ${cameraLimitBadge}
             <span class="basis-chip">Basis: ${escapeHtml(f.measurement_basis)}</span>
           </div>
           <div class="finding-body">
@@ -406,9 +441,23 @@ function setupVideoListeners() {
     updatePlayLabel();
   });
 
-  videoEl.addEventListener("play", updatePlayLabel);
-  videoEl.addEventListener("pause", updatePlayLabel);
+  videoEl.addEventListener("play", () => {
+    updatePlayLabel();
+    startRenderLoop();
+  });
+  videoEl.addEventListener("pause", () => {
+    updatePlayLabel();
+    stopRenderLoop();
+    drawCurrentOverlay();
+  });
+  videoEl.addEventListener("ended", () => {
+    updatePlayLabel();
+    stopRenderLoop();
+    drawCurrentOverlay();
+  });
   videoEl.addEventListener("seeked", drawCurrentOverlay);
+  videoEl.addEventListener("timeupdate", drawCurrentOverlay);
+  window.addEventListener("resize", drawCurrentOverlay);
   videoEl.addEventListener("loadedmetadata", () => {
     scrubber.max = String(videoEl.duration || 1);
     drawCurrentOverlay();
@@ -435,8 +484,10 @@ function setupVideoListeners() {
   el("btn-reassess").addEventListener("click", async () => {
     if (!state.jobId) return;
     const btn = el("btn-reassess");
+    const statusEl = el("reassess-status");
     btn.disabled = true;
     btn.textContent = "Re-running...";
+    statusEl.classList.add("hidden");
     try {
       const res = await fetch(`/api/jobs/${state.jobId}/reassess`, { method: "POST" });
       if (!res.ok) throw new Error("Reassessment failed.");
@@ -444,6 +495,8 @@ function setupVideoListeners() {
       state.analysis = updated;
       renderSummaryCard(updated);
       renderFindings();
+      statusEl.textContent = `Re-assessed against latest rules.yaml (${new Date().toLocaleTimeString()})`;
+      statusEl.classList.remove("hidden");
     } catch (err) {
       alert(err.message);
     } finally {
@@ -469,7 +522,11 @@ function startRenderLoop() {
   stopRenderLoop();
   const tick = () => {
     drawCurrentOverlay();
-    state.rafId = requestAnimationFrame(tick);
+    if (!videoEl.paused && !videoEl.ended) {
+      state.rafId = requestAnimationFrame(tick);
+    } else {
+      state.rafId = null;
+    }
   };
   state.rafId = requestAnimationFrame(tick);
 }
@@ -650,7 +707,7 @@ function drawCurrentOverlay() {
       ? `<div style="color:#fcd34d;margin-top:3px">&#9888; ${escapeHtml(tel.tracking_warnings[0])}</div>`
       : "";
     const depthLabel = (a.thigh_below_parallel_deg !== null && a.thigh_below_parallel_deg !== undefined)
-      ? `${Math.abs(a.thigh_below_parallel_deg).toFixed(1)}&deg; ${a.thigh_below_parallel_deg >= 0 ? "below" : "above"} parallel`
+      ? `${Math.abs(a.thigh_below_parallel_deg).toFixed(1)}&deg; ${a.thigh_below_parallel_deg >= 0 ? "below parallel (hip below knee)" : "above parallel (hip above knee)"}`
       : "--";
     hudPill.innerHTML = `
       <div class="mono" style="font-weight:700;color:var(--accent)">${repLabel} · #${tel.frame_index} (${tel.timestamp_sec.toFixed(2)}s)</div>

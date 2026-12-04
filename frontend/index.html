@@ -145,6 +145,7 @@
             <div>
               <span class="eyebrow" id="skill-badge">Skill v1.0.0</span>
               <h2 id="summary-headline">Assessment Summary</h2>
+              <div id="reassess-status" class="reassess-status hidden"></div>
             </div>
             <button id="btn-reassess" class="btn btn-sm btn-ghost" title="Re-evaluate telemetry using current rules.yaml">
               Re-run Skill
@@ -154,7 +155,7 @@
           <div class="kpi-row" id="kpi-row"></div>
           <div id="llm-note-box" class="llm-note hidden"></div>
           <div id="summary-lists" class="summary-lists"></div>
-          <div class="llm-note" style="margin-top:12px;background:rgba(251,191,36,0.08);border-color:rgba(251,191,36,0.28);font-size:0.8rem">
+          <div class="llm-note missing-evidence-box">
             <strong>How Missing or Uncertain Evidence Is Handled:</strong>
             When a body part is occluded (e.g., head/shoulder behind a weight plate), cropped from frame, recorded from a non-side angle, or falls inside a landmark-proxy uncertainty band around parallel, the agent outputs <span class="mono">cannot_assess</span> instead of inventing precision. Operational tolerances (noted per finding) approximate qualitative book standards (e.g., <em>"about 45&deg;"</em>, <em>"over midfoot"</em>) rather than claiming hard numeric cutoffs from the text.
           </div>
