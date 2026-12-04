@@ -32,7 +32,7 @@ A consumer-facing side-view barbell squat analysis web application that tracks h
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
-*(If `models/pose_landmarker_full.task` is not present, download it from Google's MediaPipe storage into `models/pose_landmarker_full.task`.)*
+*(Both `models/pose_landmarker_full.task` and `samples/` are included directly in this repository for immediate local launch; runtime uploads are stored in git-ignored `jobs_data/`.)*
 
 ### 2. Optional Environment Variables
 No API keys are required for the core computer-vision and skill-driven assessment pipeline (runs 100% locally at \$0/video).
@@ -51,10 +51,10 @@ Open **http://127.0.0.1:8000** in your browser.
 
 ### 4. Run Verification Tests
 ```powershell
-# Unit tests (borderline depth gating, frontal camera rejection, dynamic skill reload)
+# Unit tests (borderline depth gating, frontal rejection, non-squat sway, live rules.yaml reload)
 .\.venv\Scripts\python.exe tests/test_skill_and_assessment.py
 
-# End-to-end HTTP verification (requires server running on 127.0.0.1:8000)
+# End-to-end HTTP verification (requires server running on 127.0.0.1:8000; cleans up temporary test artifacts)
 .\.venv\Scripts\python.exe tests/verify_e2e.py
 ```
 

@@ -10,7 +10,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 from backend.assessment_agent import assess_squat_session
 from backend.models import FrameAngles, FrameTelemetry, Point2D, RepMeasurements, RepSegment
 from backend.rep_detector import detect_repetitions
-from backend.skill_loader import load_skill_rules
+from backend.skill_loader import RULES_PATH, load_skill_rules
 
 
 def _make_frame(
@@ -136,9 +136,52 @@ def test_non_squat_motion_detects_zero_reps() -> None:
     assert all(f.result == "cannot_assess" for f in findings)
 
 
+def test_live_rules_yaml_edit_changes_assessment() -> None:
+    # Verify that editing rules.yaml changes assess_squat_session() without code edits
+    tel = [_make_frame(i, i / 15.0, thigh_deg=-0.8) for i in range(15)]
+    rep = RepSegment(
+        rep_index=1,
+        start_frame=0,
+        bottom_frame=7,
+        end_frame=14,
+        start_sec=0.0,
+        bottom_sec=0.47,
+        end_sec=0.93,
+        duration_sec=0.93,
+        measurements=RepMeasurements(
+            bottom_thigh_below_parallel_deg=-0.8,
+            bottom_back_angle_deg=45.0,
+            bar_observed_ratio=1.0,
+            pose_observed_ratio=1.0,
+            foot_observed_ratio=1.0,
+        ),
+    )
+    _, _, before_findings, _ = assess_squat_session(tel, [rep])
+    before_depth = next(f for f in before_findings if f.criterion_id == "squat_depth")
+    assert before_depth.result == "cannot_assess"
+
+    original_text = RULES_PATH.read_text(encoding="utf-8")
+    try:
+        rules = yaml.safe_load(original_text)
+        for crit in rules["criteria"]:
+            if crit["id"] == "squat_depth":
+                crit["evaluation_config"]["pass_min_thigh_below_horizontal_deg"] = -2.0
+                crit["evaluation_config"]["borderline_band_deg"] = [-5.0, -2.0]
+        RULES_PATH.write_text(yaml.safe_dump(rules, sort_keys=False), encoding="utf-8")
+
+        _, _, after_findings, _ = assess_squat_session(tel, [rep])
+        after_depth = next(f for f in after_findings if f.criterion_id == "squat_depth")
+        assert after_depth.result == "meets_standard", (
+            f"Expected meets_standard after relaxing rules.yaml, got {after_depth.result}"
+        )
+    finally:
+        RULES_PATH.write_text(original_text, encoding="utf-8")
+
+
 if __name__ == "__main__":
     test_borderline_depth_returns_cannot_assess()
     test_frontal_view_rejected_honestly()
     test_dynamic_skill_reload()
     test_non_squat_motion_detects_zero_reps()
+    test_live_rules_yaml_edit_changes_assessment()
     print("ALL UNIT TESTS PASSED!")
